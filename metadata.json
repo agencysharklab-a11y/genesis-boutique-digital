@@ -1,0 +1,6 @@
+{
+  "name": "Gênesis Boutique | Links oficiais",
+  "description": "Gênesis Boutique — moda infantil para momentos especiais. WhatsApp, Instagram, como chegar e catálogo em um só lugar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

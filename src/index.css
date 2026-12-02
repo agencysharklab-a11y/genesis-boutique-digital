@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  --color-rose-brand: #D8AABA;
+  --color-rose-mid: #BE8799;
+  --color-rose-deep: #A66E81;
+  --color-rose-pale: #FBE8EE;
+  --color-rose-surface: #FFFBFD;
+  --color-rose-border: #F0E0E6;
+  --color-rose-ink: #56424A;
+  --color-rose-muted: #7F6570;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #FFF7FA;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    color: var(--color-rose-ink);
+    background:
+      radial-gradient(ellipse 80% 42% at 10% 4%, #F6DDE6 0%, transparent 86%),
+      radial-gradient(ellipse 64% 40% at 94% 92%, #F8E0EA 0%, transparent 82%),
+      linear-gradient(160deg, #FFF9FB 0%, #FFF2F6 54%, #FFF9FB 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(#B98B98 0.55px, transparent 0.55px);
+    background-size: 28px 28px;
+    opacity: 0.075;
+    z-index: 0;
+  }
+}
+
+/* Luxury surface elevation tokens */
+.genesis-card-shadow {
+  box-shadow:
+    0 28px 80px -12px rgba(158, 104, 126, 0.16),
+    0 6px 20px -4px rgba(158, 104, 126, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.genesis-primary-shadow {
+  box-shadow:
+    0 12px 26px -6px rgba(168, 101, 125, 0.34),
+    0 2px 6px rgba(168, 101, 125, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.genesis-primary-shadow:hover {
+  box-shadow:
+    0 16px 32px -6px rgba(168, 101, 125, 0.42),
+    0 4px 10px rgba(168, 101, 125, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.genesis-link-card {
+  box-shadow:
+    0 4px 14px -4px rgba(165, 114, 134, 0.08),
+    0 1px 3px rgba(165, 114, 134, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.genesis-link-card:hover {
+  box-shadow:
+    0 12px 26px -8px rgba(168, 117, 139, 0.18),
+    0 3px 8px rgba(168, 117, 139, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.genesis-sheet-shadow {
+  box-shadow: 0 -18px 48px -10px rgba(88, 56, 70, 0.22);
+}
+
+/* Safe-area spacing helpers for edge-to-edge mobile viewports */
+.pt-safe-top {
+  padding-top: max(env(safe-area-inset-top, 0px), 26px);
+}
+
+.pb-safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 22px);
+}
+
+/* GPU-composited satin sheen on primary CTA hover */
+@keyframes satinSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.genesis-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.genesis-sheen:hover::after {
+  animation: satinSweep 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle ambient breathing glow for background orbs */
+@keyframes ambientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(14px, -12px, 0) scale(1.06);
+    opacity: 0.64;
+  }
+}
+
+.genesis-ambient-orb {
+  animation: ambientFloat 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genesis-ambient-orb,
+  .genesis-sheen:hover::after {
+    animation: none;
+  }
+}
