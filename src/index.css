@@ -1,149 +1,125 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
 
-  --color-rose-brand: #D8AABA;
-  --color-rose-mid: #BE8799;
-  --color-rose-deep: #A66E81;
-  --color-rose-pale: #FBE8EE;
-  --color-rose-surface: #FFFBFD;
-  --color-rose-border: #F0E0E6;
-  --color-rose-ink: #56424A;
-  --color-rose-muted: #7F6570;
+  /* Paleta oficial harmonizada — Gênesis Boutique (mesma família tonal rosa/malva) */
+  --color-rosa-genesis: #FBE8EE;
+  --color-rosa-petala: #F4D9E1;
+  --color-rosa-cha: #D8AABA;
+  --color-rosa-cha-profundo: #9E687C;
+  --color-porcelana: #FFFAFC;
+  --color-rosa-nevoa: #F9F3F6;
+  --color-malva-principal: #634954;
+  --color-malva-suave: #8D6F7C;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
-    background-color: #FFF7FA;
+    background-color: var(--color-rosa-genesis);
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
+    overflow-x: hidden;
     font-family: var(--font-sans);
-    color: var(--color-rose-ink);
-    background:
-      radial-gradient(ellipse 80% 42% at 10% 4%, #F6DDE6 0%, transparent 86%),
-      radial-gradient(ellipse 64% 40% at 94% 92%, #F8E0EA 0%, transparent 82%),
-      linear-gradient(160deg, #FFF9FB 0%, #FFF2F6 54%, #FFF9FB 100%);
+    color: var(--color-malva-principal);
+    background-color: var(--color-rosa-genesis);
+    background-image:
+      radial-gradient(ellipse 75% 45% at 15% 8%, #FFFAFC 0%, transparent 72%),
+      radial-gradient(ellipse 68% 48% at 88% 92%, #F4D9E1 0%, transparent 76%),
+      linear-gradient(170deg, #FBE8EE 0%, #F9F3F6 50%, #FBE8EE 100%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+}
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image: radial-gradient(#B98B98 0.55px, transparent 0.55px);
-    background-size: 28px 28px;
-    opacity: 0.075;
-    z-index: 0;
+/* Elevação etérea e suave na mesma tonalidade da paleta */
+.boutique-sheet {
+  box-shadow:
+    0 24px 64px -24px rgba(158, 104, 124, 0.16),
+    0 4px 16px -6px rgba(158, 104, 124, 0.06);
+}
+
+.boutique-btn-primary {
+  box-shadow:
+    0 10px 24px -10px rgba(158, 104, 124, 0.42),
+    inset 0 1px 0 rgba(255, 250, 252, 0.24);
+}
+
+.boutique-btn-primary:hover {
+  box-shadow:
+    0 14px 28px -10px rgba(158, 104, 124, 0.5),
+    inset 0 1px 0 rgba(255, 250, 252, 0.3);
+}
+
+.boutique-btn-secondary {
+  box-shadow: 0 2px 10px -4px rgba(158, 104, 124, 0.08);
+}
+
+.boutique-btn-secondary:hover {
+  box-shadow: 0 10px 22px -12px rgba(158, 104, 124, 0.18);
+}
+
+/* Espaçamento seguro em celulares com notch / barra de gestos */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 2.25rem);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 2rem);
+}
+
+/* Entrada discreta e leve (somente transform e opacity) */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-/* Luxury surface elevation tokens */
-.genesis-card-shadow {
-  box-shadow:
-    0 28px 80px -12px rgba(158, 104, 126, 0.16),
-    0 6px 20px -4px rgba(158, 104, 126, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+.animate-fade-rise {
+  opacity: 0;
+  animation: fadeRise 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.genesis-primary-shadow {
-  box-shadow:
-    0 12px 26px -6px rgba(168, 101, 125, 0.34),
-    0 2px 6px rgba(168, 101, 125, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+.delay-1 {
+  animation-delay: 40ms;
 }
-
-.genesis-primary-shadow:hover {
-  box-shadow:
-    0 16px 32px -6px rgba(168, 101, 125, 0.42),
-    0 4px 10px rgba(168, 101, 125, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+.delay-2 {
+  animation-delay: 85ms;
 }
-
-.genesis-link-card {
-  box-shadow:
-    0 4px 14px -4px rgba(165, 114, 134, 0.08),
-    0 1px 3px rgba(165, 114, 134, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+.delay-3 {
+  animation-delay: 130ms;
 }
-
-.genesis-link-card:hover {
-  box-shadow:
-    0 12px 26px -8px rgba(168, 117, 139, 0.18),
-    0 3px 8px rgba(168, 117, 139, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+.delay-4 {
+  animation-delay: 175ms;
 }
-
-.genesis-sheet-shadow {
-  box-shadow: 0 -18px 48px -10px rgba(88, 56, 70, 0.22);
+.delay-5 {
+  animation-delay: 220ms;
 }
-
-/* Safe-area spacing helpers for edge-to-edge mobile viewports */
-.pt-safe-top {
-  padding-top: max(env(safe-area-inset-top, 0px), 26px);
-}
-
-.pb-safe-bottom {
-  padding-bottom: max(env(safe-area-inset-bottom, 0px), 22px);
-}
-
-/* GPU-composited satin sheen on primary CTA hover */
-@keyframes satinSweep {
-  0% {
-    transform: translateX(-120%) skewX(-18deg);
-  }
-  100% {
-    transform: translateX(260%) skewX(-18deg);
-  }
-}
-
-.genesis-sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.26) 50%,
-    transparent 100%
-  );
-  transform: translateX(-140%) skewX(-18deg);
-  pointer-events: none;
-}
-
-.genesis-sheen:hover::after {
-  animation: satinSweep 750ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Subtle ambient breathing glow for background orbs */
-@keyframes ambientFloat {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.48;
-  }
-  50% {
-    transform: translate3d(14px, -12px, 0) scale(1.06);
-    opacity: 0.64;
-  }
-}
-
-.genesis-ambient-orb {
-  animation: ambientFloat 11s ease-in-out infinite;
+.delay-6 {
+  animation-delay: 265ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .genesis-ambient-orb,
-  .genesis-sheen:hover::after {
+  .animate-fade-rise {
+    opacity: 1;
     animation: none;
+    transform: none;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

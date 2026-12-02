@@ -9,84 +9,72 @@ export interface BoutiqueLinkItem {
   primary?: boolean;
 }
 
-// CONFIGURAÇÃO: link oficial da loja online da Gênesis Boutique.
+/**
+ * URL oficial da loja online confirmada no projeto.
+ * Caso precise ocultar o botão "Loja online" temporariamente, deixe como string vazia ('').
+ * O cartão nunca renderiza links com "#".
+ */
 export const ECOMMERCE_URL = 'https://genesisboutique.com.br/';
+
+/**
+ * Busca provisória preservada do código anterior.
+ * IMPORTANTE: confirmar o endereço oficial da boutique antes de publicar coordenadas definitivas.
+ */
+const PROVISIONAL_WAZE_URL =
+  'https://waze.com/ul?q=Av.%20Independ%C3%AAncia%2C%20Quadra%2097%2C%20Lote%2026%2C%20Sala%204%2C%20Jardim%20Atl%C3%A2ntico%2C%20Goi%C3%A2nia%2C%20GO&navigate=yes';
+
+const WHATSAPP_NUMBER = '5562982007464';
 
 export const BOUTIQUE_INFO = {
   name: 'Gênesis Boutique',
   tagline: 'Moda infantil para momentos especiais.',
-  caption: 'Tudo em um só lugar',
-  city: 'Goiânia · Goiás',
-  phoneDisplay: '(62) 98200-7464',
-  phoneRaw: '+5562982007464',
+  location: 'Goiânia • Goiás',
+  footerPhrase: 'Momentos especiais começam com carinho.',
+  copyright: '© Gênesis Boutique',
   instagramHandle: '@genesisbabyboutique',
-  addressLine1: 'Av. Independência, Quadra 97, Lote 26, Sala 4',
-  addressLine2: 'Jardim Atlântico, Goiânia - GO',
-  fullAddress:
-    'Av. Independência, Quadra 97, Lote 26, Sala 4, Jardim Atlântico, Goiânia - GO',
-  logoSrc: '/assets/logo-genesis.png',
-  wazeUrl:
-    'https://waze.com/ul?q=Av.%20Independ%C3%AAncia%2C%20Quadra%2097%2C%20Lote%2026%2C%20Sala%204%2C%20Jardim%20Atl%C3%A2ntico%2C%20Goi%C3%A2nia%2C%20GO&navigate=yes',
-  googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Av.%20Independ%C3%AAncia%2C%20Quadra%2097%2C%20Lote%2026%2C%20Sala%204%2C%20Jardim%20Atl%C3%A2ntico%2C%20Goi%C3%A2nia%2C%20GO',
+  logoSrc: './assets/logo-genesis.png',
 } as const;
 
+function hasConfirmedHttpUrl(url: string): boolean {
+  return /^https?:\/\/.+/i.test(url.trim());
+}
+
 export function getBoutiqueLinks(): BoutiqueLinkItem[] {
-  return [
+  const links: BoutiqueLinkItem[] = [
     {
       id: 'whatsapp',
       label: 'WhatsApp',
       subtitle: 'Atendimento e pedidos',
-      href: 'https://wa.me/5562982007464?text=Ol%C3%A1%21%20Vim%20pelo%20cart%C3%A3o%20digital%20da%20G%C3%AAnesis%20Boutique%20e%20gostaria%20de%20atendimento.',
+      href: `https://wa.me/${WHATSAPP_NUMBER}`,
       icon: 'whatsapp',
       primary: true,
     },
     {
       id: 'instagram',
       label: 'Instagram',
-      subtitle: 'Novidades e inspirações',
+      subtitle: 'Conheça nossas novidades',
       href: 'https://www.instagram.com/genesisbabyboutique/',
       icon: 'instagram',
     },
     {
       id: 'waze',
-      label: 'Como chegar · Waze',
-      subtitle: 'Visite nossa loja em Goiânia',
-      href: BOUTIQUE_INFO.wazeUrl,
+      label: 'Como chegar • Waze',
+      subtitle: 'Visite nossa boutique',
+      href: PROVISIONAL_WAZE_URL,
       icon: 'waze',
     },
-    {
+  ];
+
+  // Botão "Loja online" exibido apenas quando houver URL oficial confirmada (nunca utiliza "#").
+  if (hasConfirmedHttpUrl(ECOMMERCE_URL)) {
+    links.push({
       id: 'loja-online',
       label: 'Loja online',
-      subtitle: 'Compre pelo nosso e-commerce',
-      href: ECOMMERCE_URL,
+      subtitle: 'Compre com a Gênesis',
+      href: ECOMMERCE_URL.trim(),
       icon: 'shop',
-    },
-  ];
-}
+    });
+  }
 
-export function downloadBoutiqueVCard(): void {
-  const lines = [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    `FN:${BOUTIQUE_INFO.name}`,
-    `ORG:${BOUTIQUE_INFO.name}`,
-    `TEL;TYPE=CELL,VOICE:${BOUTIQUE_INFO.phoneRaw}`,
-    `ADR;TYPE=WORK:;;${BOUTIQUE_INFO.addressLine1};Goiânia;GO;;Brasil`,
-    `URL:${ECOMMERCE_URL}`,
-    `NOTE:${BOUTIQUE_INFO.tagline} Instagram: ${BOUTIQUE_INFO.instagramHandle}`,
-    'END:VCARD',
-  ];
-
-  const blob = new Blob([lines.join('\r\n')], {
-    type: 'text/vcard;charset=utf-8',
-  });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'genesis-boutique.vcf';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  return links;
 }
